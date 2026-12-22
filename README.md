@@ -1,6 +1,6 @@
 <!-- adam-badges:start -->
 [![commits](https://img.shields.io/github/commit-activity/t/Adam-Blf/bacchana-android?color=001329&label=commits&style=flat-square)](https://github.com/Adam-Blf/bacchana-android/commits)
-[![version](https://img.shields.io/badge/version-0.16.1-D4A437?style=flat-square)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.19.0-D4A437?style=flat-square)](CHANGELOG.md)
 [![platform](https://img.shields.io/badge/platform-Android%208.0%2B-001329?style=flat-square)](#)
 [![kotlin](https://img.shields.io/badge/kotlin-2.0.21-7F52FF?style=flat-square)](#)
 [![release](https://img.shields.io/github/actions/workflow/status/Adam-Blf/bacchana-android/release.yml?label=release&style=flat-square)](RELEASING.md)
@@ -17,7 +17,7 @@ préciser à l'inscription, de façon facultative et repliée par défaut, son
 genre et son statut relationnel (100 % local, jamais envoyé en analytics) -
 utilisés uniquement pour cibler certains contenus (ex. "c'est au tour d'un
 homme/d'une femme/d'un célibataire/d'un couple"), avec repli gracieux sur un
-joueur aléatoire si personne n'a rien renseigné. Le Coupe-Gorge
+joueur aléatoire si personne n'a rien renseigné. Borderland
 (jeu de cartes 52 cartes avec système de contestation escaladable), une
 poignée de modes de prompts tour par tour (Le Taulier, Action ou Vérité,
 Je n'ai jamais, Qui de nous, 7 Secondes, C'est un 10 mais),
@@ -25,7 +25,7 @@ La Roue du Destin (roulette à 40 segments, sans joueur nommé, sans récap),
 Le Pilori (tribunal à 40 chefs d'accusation : écrits par la table ou tirés
 de l'app, procès aléatoire, verdict à la majorité, récap interne au mode), La Criée
 (enchère à voix haute, défi chronométré 60s, sans joueur nommé, sans récap)
-Quitte ou Trinque (quiz de 60 questions, cagnotte à 1-3 points, choix
+Quitte ou Double (quiz de 60 questions, cagnotte à 1-3 points, choix
 cumuler/distribuer après chaque bonne réponse, récap interne au mode),
 Le Tableau d'Honneur (un juge classe la table sur une question secrète de
 40, la table devine la question parmi 4 propositions sans jamais la voir,
@@ -33,7 +33,7 @@ pénalités asymétriques 3 pour le juge / 1 pour le groupe, récap interne au
 mode) et Tu préfères (84 dilemmes A ou B embarqués, chaque joueur actif
 vote son camp le téléphone au centre de la table, le camp minoritaire au
 reveal prend 1 pénalité chacun, égalité parfaite ou vote unanime = personne
-ne trinque, récap interne au mode).
+ne paie, récap interne au mode).
 
 Store-safe par construction : zéro référence à l'alcool dans le code, les
 chaînes ou le contenu. L'unité de jeu est la "pénalité", l'As déclenche une
@@ -126,12 +126,12 @@ flowchart TD
 ```
 
 - **`:core`** est un module Kotlin JVM pur (aucune dépendance Android) : le
-  moteur du Coupe-Gorge (deck, escalade de contestation, calcul de pénalité) et
+  moteur de Borderland (deck, escalade de contestation, calcul de pénalité) et
   le moteur générique de prompts (`PromptSession`, tirage sans répétition,
   règles persistantes/rôles, interpolation `{player}`/`{player2}`), et le
   reducer immuable `TribunalEngine`/`TribunalState` du Pilori (accusations,
   tirage de l'accusé en excluant l'auteur, verdict à la majorité), et les
-  fonctions réductrices `QuizSession` de Quitte ou Trinque (cagnotte à 1-3
+  fonctions réductrices `QuizSession` de Quitte ou Double (cagnotte à 1-3
   points, choix cumuler/distribuer, `Random` injectable), le reducer
   `RankingSession` du Tableau d'Honneur (rotation du juge, classement en
   secret, pénalités asymétriques juge/groupe, `Random` injectable), et le

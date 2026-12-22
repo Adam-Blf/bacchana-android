@@ -69,6 +69,8 @@ def bump_version_android(version_str, dry_run=False):
         return
 
     build_file.write_text(new_content)
+    # VERSION drifted two releases behind because nothing here updated it.
+    Path("VERSION").write_text(f"{version_str}\n")
     print(f"Updated {build_file}: versionCode={version_code}, versionName={version_str}")
 
 

@@ -1,5 +1,6 @@
 package com.beloucif.bacchana.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -61,6 +62,8 @@ import com.beloucif.bacchana.core.startGuessing
 import com.beloucif.bacchana.core.startJudging
 import com.beloucif.bacchana.core.toggleRanked
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.entrance
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /**
@@ -171,7 +174,7 @@ fun RankingScreen(players: List<Player>, onQuit: (roundsPlayed: Int) -> Unit) {
                             style = MaterialTheme.typography.labelSmall,
                             color = BacchanaColors.InkSecondary,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+                            modifier = Modifier.stamp(round.question.id).fillMaxWidth().padding(top = 20.dp),
                         )
                     }
                 }
@@ -340,6 +343,7 @@ private fun RankingJudging(
 private fun RankingReturn(judgeName: String) {
     Column(
         modifier = Modifier
+            .stamp(judgeName)
             .fillMaxWidth()
             .background(BacchanaColors.Neon, RoundedCornerShape(24.dp))
             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(24.dp))
@@ -393,7 +397,7 @@ private fun RankingGuessing(
             )
             ranked.forEachIndexed { index, id ->
                 Row(
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.entrance(id, index).padding(top = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -424,12 +428,15 @@ private fun RankingGuessing(
             choices.forEach { (choiceId, choiceText) ->
                 val isPicked = guessedId == choiceId
                 val isReal = realId == choiceId
-                val background = when {
-                    phase == RankingPhase.GUESSING -> BacchanaColors.Surface
-                    phase == RankingPhase.REVEAL && isReal -> BacchanaColors.Success
-                    phase == RankingPhase.REVEAL && isPicked && !isReal -> BacchanaColors.CardRed
-                    else -> BacchanaColors.Surface
-                }
+                val background by animateColorAsState(
+                    targetValue = when {
+                        phase == RankingPhase.GUESSING -> BacchanaColors.Surface
+                        phase == RankingPhase.REVEAL && isReal -> BacchanaColors.Success
+                        phase == RankingPhase.REVEAL && isPicked && !isReal -> BacchanaColors.CardRed
+                        else -> BacchanaColors.Surface
+                    },
+                    label = "choice",
+                )
                 // OnStatus on Success (theme-correct, see BacchanaColors.OnStatus KDoc),
                 // CardFace on CardRed (fixed in both themes, white was already correct there).
                 val textColor = when {
@@ -534,6 +541,7 @@ private fun RankingRecap(state: RankingSessionState, onReplay: () -> Unit, onBac
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .entrance(player.id, ranked.indexOf(player))
                             .background(BacchanaColors.Surface, RoundedCornerShape(16.dp))
                             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(16.dp))
                             .padding(horizontal = 16.dp, vertical = 14.dp),

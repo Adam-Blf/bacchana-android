@@ -56,10 +56,13 @@ import com.beloucif.bacchana.core.distributePot
 import com.beloucif.bacchana.core.getCurrentQuizPlayer
 import com.beloucif.bacchana.core.keepPot
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.RollingNumber
+import com.beloucif.bacchana.ui.motion.entrance
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /**
- * Quitte ou Trinque - culture-generale quiz with a cagnotte. Correct answer: the points
+ * Quitte ou Double - culture-generale quiz with a cagnotte. Correct answer: the points
  * join the current player's cagnotte, then they choose - keep it (quitte ou double at the
  * next turn) or distribute it (glory to the table, resets to zero). Wrong answer: they take
  * their cagnotte + the question's points as penalties. No shared engine.penaltyCounts recap
@@ -147,7 +150,9 @@ fun QuizScreen(players: List<Player>, onQuit: (turnsPlayed: Int) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                QuizBadge(text = stringResource(R.string.quiz_cagnotte, pot), background = BacchanaColors.NeonSoft, contentColor = BacchanaColors.TileInk)
+                RollingNumber(pot) { amount ->
+                    QuizBadge(text = stringResource(R.string.quiz_cagnotte, amount), background = BacchanaColors.NeonSoft, contentColor = BacchanaColors.TileInk)
+                }
                 Text(
                     text = stringResource(R.string.quiz_progress, state.turnNumber, total),
                     style = MaterialTheme.typography.labelSmall,
@@ -282,6 +287,7 @@ private fun QuizQuestionCard(
 ) {
     Column(
         modifier = Modifier
+            .entrance(questionText)
             .fillMaxWidth()
             .background(BacchanaColors.CardFace, RoundedCornerShape(24.dp))
             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(24.dp))
@@ -306,6 +312,7 @@ private fun QuizQuestionCard(
                 color = BacchanaColors.CardInk,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
+                    .entrance(answerText)
                     .fillMaxWidth()
                     .padding(top = 16.dp)
                     .background(BacchanaColors.NeonSoft, RoundedCornerShape(16.dp))
@@ -330,6 +337,7 @@ private fun QuizChoiceCard(pot: Int) {
     // stays light in both themes. See BacchanaColors.TileInk KDoc.
     Column(
         modifier = Modifier
+            .stamp(Unit)
             .fillMaxWidth()
             .background(BacchanaColors.NeonSoft, RoundedCornerShape(24.dp))
             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(24.dp))
@@ -382,7 +390,7 @@ private fun categoryDisplayName(category: QuizCategory): String = when (category
 }
 
 /**
- * Internal recap for Quitte ou Trinque: no shared [com.beloucif.bacchana.core.Player.penaltiesStandard]
+ * Internal recap for Quitte ou Double: no shared [com.beloucif.bacchana.core.Player.penaltiesStandard]
  * is touched, this only ever reads [QuizSessionState.penaltyCounts] for the lifetime of the session.
  * [QuizSessionState.distributedCounts] is glory, never shown as a penalty here.
  */
@@ -423,6 +431,7 @@ private fun QuizRecap(state: QuizSessionState, onReplay: () -> Unit, onBackToHub
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .entrance(player.id, ranked.indexOf(player))
                             .background(BacchanaColors.Surface, RoundedCornerShape(16.dp))
                             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(16.dp))
                             .padding(horizontal = 16.dp, vertical = 14.dp),
