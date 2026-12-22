@@ -1,3 +1,4 @@
+<<<<<<<< HEAD:app/src/main/assets/LICENSE-OFL.txt
 Ce fichier vivait dans app/src/main/res/font/ jusqu'au 2026-09-14. Il ne
 pouvait pas y rester : le fusionneur de ressources d'Android n'accepte dans
 res/font/ que des .xml, .ttf, .ttc et .otf, et refusait la compilation avec
@@ -10,6 +11,9 @@ sans passer par le fusionneur de ressources.
 
 Les fontes de app/src/main/res/font/ sont sous SIL Open Font License,
 Version 1.1.
+========
+Les fontes de app/src/main/res/font/ sont sous SIL Open Font License, Version 1.1.
+>>>>>>>> origin/main:app/src/main/assets/licenses/LICENSE-OFL-fonts.txt
 Elles ne sont PAS couvertes par le LICENSE du dépôt, qui ne porte que sur le
 code et le contenu d'Adam Beloucif.
 
