@@ -41,8 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -56,6 +56,7 @@ import com.beloucif.bacchana.R
 import com.beloucif.bacchana.core.ROULETTE_SEGMENTS
 import com.beloucif.bacchana.core.RouletteSegment
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 import kotlin.math.ceil
 import kotlin.random.Random
@@ -201,7 +202,9 @@ fun RouletteScreen(onQuit: (spinsPlayed: Int) -> Unit) {
         }
 
         AnimatedVisibility(visible = result != null, enter = fadeIn()) {
-            result?.let { segment -> RouletteResultCard(segment) }
+            result?.let { segment ->
+                Box(modifier = Modifier.stamp(spinsPlayed)) { RouletteResultCard(segment) }
+            }
         }
 
         Button(

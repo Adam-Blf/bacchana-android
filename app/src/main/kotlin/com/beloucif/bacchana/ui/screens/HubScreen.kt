@@ -1,5 +1,6 @@
 package com.beloucif.bacchana.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +46,7 @@ import com.beloucif.bacchana.content.PackRepository
 import com.beloucif.bacchana.content.PremiumCatalogEntry
 import com.beloucif.bacchana.core.GameMode
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.pressable
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 import com.beloucif.bacchana.ui.theme.ThemePreference
 import com.beloucif.bacchana.ui.theme.resolve
@@ -142,7 +144,7 @@ fun HubScreen(
             }
             item {
                 // La Roulette is embedded (no content pack in bacchana-content), so it
-                // never appears in `freeModes` - wired here directly, like Le Coupe-Gorge.
+                // never appears in `freeModes` - wired here directly, like Borderland.
                 ModeTile(
                     title = modeDisplayName(GameMode.ROULETTE),
                     locked = false,
@@ -174,7 +176,7 @@ fun HubScreen(
                 )
             }
             item {
-                // Quitte ou Trinque (Quiz) is embedded too - a solo cagnotte/turn loop, same
+                // Quitte ou Double (Quiz) is embedded too - a solo cagnotte/turn loop, same
                 // 2-player floor as most turn-based modes.
                 ModeTile(
                     title = modeDisplayName(GameMode.QUIZ),
@@ -234,8 +236,8 @@ private fun ModeTile(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
+            .pressable(enabled = !disabled, onClick = onClick)
             .background(BacchanaColors.Surface, RoundedCornerShape(24.dp))
-            .clickable(enabled = !disabled, onClick = onClick)
             .padding(16.dp),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -277,6 +279,10 @@ private fun ThemeToggle(themePreference: ThemePreference, onToggle: () -> Unit) 
     val description = stringResource(
         if (isDark) R.string.hub_theme_toggle_to_light else R.string.hub_theme_toggle_to_dark,
     )
+    val dot by animateColorAsState(
+        targetValue = if (isDark) BacchanaColors.PopBlue else BacchanaColors.PopYellow,
+        label = "theme",
+    )
     Box(
         modifier = Modifier
             .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
@@ -291,7 +297,7 @@ private fun ThemeToggle(themePreference: ThemePreference, onToggle: () -> Unit) 
             modifier = Modifier
                 .size(16.dp)
                 .background(
-                    if (isDark) BacchanaColors.PopBlue else BacchanaColors.PopYellow,
+                    dot,
                     RoundedCornerShape(percent = 50),
                 ),
         )
@@ -299,7 +305,7 @@ private fun ThemeToggle(themePreference: ThemePreference, onToggle: () -> Unit) 
 }
 
 private fun modeDisplayName(mode: GameMode): String = when (mode) {
-    GameMode.BORDERLAND -> "Le Coupe-Gorge"
+    GameMode.BORDERLAND -> "Borderland"
     GameMode.PICOLO -> "Le Taulier"
     GameMode.TRUTH_OR_DARE -> "Action ou Vérité"
     GameMode.NEVER_HAVE_I_EVER -> "Je n'ai jamais"
@@ -310,6 +316,6 @@ private fun modeDisplayName(mode: GameMode): String = when (mode) {
     GameMode.TRIBUNAL -> "Le Pilori"
     GameMode.ROULETTE -> "La Roue du Destin"
     GameMode.AUCTION -> "La Criée"
-    GameMode.QUIZ -> "Quitte ou Trinque"
+    GameMode.QUIZ -> "Quitte ou Double"
     GameMode.RANKING -> "Le Tableau d'Honneur"
 }

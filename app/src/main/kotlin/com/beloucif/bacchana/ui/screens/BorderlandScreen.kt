@@ -1,5 +1,7 @@
 package com.beloucif.bacchana.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +27,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -35,9 +38,11 @@ import com.beloucif.bacchana.core.GamePhase
 import com.beloucif.bacchana.core.Player
 import com.beloucif.bacchana.core.Suit
 import com.beloucif.bacchana.ui.BorderlandViewModel
+import com.beloucif.bacchana.ui.motion.RollingNumber
+import com.beloucif.bacchana.ui.motion.entrance
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
-/** Le Coupe-Gorge: the giant white card at the center on cream paper, minimal HUD in Space Mono. */
+/** Borderland: the giant white card at the center on cream paper, minimal HUD in Space Mono. */
 @Composable
 fun BorderlandScreen(
     players: List<Player>,
@@ -125,28 +130,44 @@ private fun BorderlandTopBar(state: BorderlandState, onExit: () -> Unit) {
             color = BacchanaColors.Neon,
             modifier = Modifier.clickable(onClick = onExit),
         )
-        Text(
-            text = stringResource(R.string.borderland_cards_remaining, state.cardsRemaining),
-            style = MaterialTheme.typography.labelSmall,
-            color = BacchanaColors.InkMuted,
-        )
+        RollingNumber(state.cardsRemaining) { remaining ->
+            Text(
+                text = stringResource(R.string.borderland_cards_remaining, remaining),
+                style = MaterialTheme.typography.labelSmall,
+                color = BacchanaColors.InkMuted,
+            )
+        }
     }
 }
 
 @Composable
 private fun PlayingCard(card: Card, revealed: Boolean, onClick: () -> Unit) {
+    // The card really turns over: 180 is face down, 0 is face up, and the face is only composed
+    // once the edge is passed, so the value never shows early.
+    val angle by animateFloatAsState(
+        targetValue = if (revealed) 0f else 180f,
+        animationSpec = tween(420),
+        label = "flip",
+    )
+    val faceUp = angle < 90f
     Box(
         modifier = Modifier
+            .entrance(card)
+            .graphicsLayer {
+                // Offset by half a turn while face down, or the back would read mirrored.
+                rotationY = if (faceUp) angle else angle - 180f
+                cameraDistance = 12f * density
+            }
             .width(220.dp)
             .aspectRatio(0.7f)
             .background(
-                if (revealed) BacchanaColors.CardFace else BacchanaColors.Surface,
+                if (faceUp) BacchanaColors.CardFace else BacchanaColors.Surface,
                 RoundedCornerShape(24.dp),
             )
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (revealed) {
+        if (faceUp) {
             val pipColor = if (card.suit == Suit.HEARTS || card.suit == Suit.DIAMONDS) {
                 BacchanaColors.CardRed
             } else {

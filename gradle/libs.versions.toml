@@ -11,8 +11,8 @@ kotlinxCoroutines = "1.11.0"
 datastore = "1.1.1"
 junit = "4.13.2"
 junitJupiter = "5.11.3"
-revenueCat = "8.+"
-postHog = "3.+"
+revenueCat = "8.25.0"
+postHog = "3.77.1"
 
 [libraries]
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
@@ -38,10 +38,9 @@ compose-foundation = { group = "androidx.compose.foundation", name = "foundation
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 
-# Dynamic majors (8.+ / 3.+) on purpose: both SDKs resolve and compile fine without any API
-# key (guest mode), so CI never needs a pinned exact version to stay green. Real purchases /
-# analytics capture stay gated behind BuildConfig.BILLING_ENABLED / ANALYTICS_ENABLED (key
-# presence), never behind dependency resolution.
+# Exact versions: with 8.+ / 3.+ two builds of the same tag could ship different billing code.
+# Dependabot proposes the updates. Both SDKs compile without any API key (guest mode); real
+# purchases and analytics stay gated behind BuildConfig.BILLING_ENABLED / ANALYTICS_ENABLED.
 revenuecat-purchases = { module = "com.revenuecat.purchases:purchases", version.ref = "revenueCat" }
 posthog-android = { module = "com.posthog:posthog-android", version.ref = "postHog" }
 

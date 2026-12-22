@@ -1,8 +1,30 @@
 # Changelog
 
-## [Non publié]
+## [0.19.0] - 2026-12-22
 
-- icônes : migration des icônes vers Reicon (fermer, ajouter, réglages, cadenas, valider, retour), plus aucune dépendance aux icônes Material
+### Corrigé
+
+- Borderland et Quitte ou Double reprennent leur nom. Plus aucun texte de
+  l'application ne parle de trinquer, ce qui l'exposait à un refus des stores.
+- Les six paquets gratuits sont resynchronisés : 377 cartes corrigées.
+- `VERSION` était resté à 0.16.1. `release.py` le met à jour, la CI le vérifie.
+
+### Animations
+
+- Les écrans glissent dans le sens de la navigation, en 240 ms au lieu du fondu
+  de 700 ms par défaut.
+- La carte de Borderland se retourne, les cagnottes et les compteurs défilent,
+  les verdicts tombent comme un tampon, les tuiles s'enfoncent sous le doigt.
+- Aucune boucle, et tout s'arrête si le système supprime les animations. Les
+  écrans à secret n'animent que leur entrée, pour ne rien laisser affiché quand
+  le téléphone change de main.
+
+### Technique
+
+- RevenueCat 8.25.0 et PostHog 3.77.1 sont épinglés : deux builds du même tag
+  pouvaient embarquer un code de paiement différent.
+- L'icône ronde pointe sur la ressource ronde.
+- Migration des icônes vers Reicon (fermer, ajouter, réglages, cadenas, valider, retour), plus aucune dépendance aux icônes Material.
 
 ## [0.18.0] - 2026-08-31
 

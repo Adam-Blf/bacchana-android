@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.beloucif.bacchana.R
 import com.beloucif.bacchana.core.Player
+import com.beloucif.bacchana.ui.motion.entrance
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /** Podium + tabular-nums stats at the end of a session. */
@@ -56,6 +57,7 @@ fun RecapScreen(
             items(ranked, key = { it.id }) { player ->
                 androidx.compose.foundation.layout.Row(
                     modifier = Modifier
+                        .entrance(player.id, ranked.indexOf(player))
                         .fillMaxWidth()
                         .background(BacchanaColors.Surface, RoundedCornerShape(16.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),

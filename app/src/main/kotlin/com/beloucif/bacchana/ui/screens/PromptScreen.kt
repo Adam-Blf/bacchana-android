@@ -29,6 +29,7 @@ import com.beloucif.bacchana.core.GameMode
 import com.beloucif.bacchana.core.Player
 import com.beloucif.bacchana.ui.PromptUiState
 import com.beloucif.bacchana.ui.PromptViewModel
+import com.beloucif.bacchana.ui.motion.entrance
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /** Generic turn-based prompt screen shared by picolo, action-verite, tu-preferes, etc. */
@@ -79,7 +80,7 @@ fun PromptScreen(
                     color = BacchanaColors.Ink,
                 )
 
-                is PromptUiState.Ready -> Column {
+                is PromptUiState.Ready -> Column(modifier = Modifier.entrance(state.draw)) {
                     Text(
                         text = state.draw.text,
                         style = MaterialTheme.typography.headlineMedium,

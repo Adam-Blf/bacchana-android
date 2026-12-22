@@ -1,5 +1,6 @@
 package com.beloucif.bacchana.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,6 +59,9 @@ import com.beloucif.bacchana.core.getMinoritySide
 import com.beloucif.bacchana.core.nextRound
 import com.beloucif.bacchana.core.revealVotes
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.entrance
+import com.beloucif.bacchana.ui.motion.pressable
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /**
@@ -135,6 +139,7 @@ fun WouldYouRatherScreen(players: List<Player>, onQuit: (roundsPlayed: Int) -> U
         ) {
             state.currentQuestion?.let { question ->
                 WouldYouRatherDilemma(
+                    modifier = Modifier.entrance(question),
                     optionA = question.optionA,
                     optionB = question.optionB,
                     phase = state.phase,
@@ -158,7 +163,7 @@ fun WouldYouRatherScreen(players: List<Player>, onQuit: (roundsPlayed: Int) -> U
                         color = BacchanaColors.Ink,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+                        modifier = Modifier.entrance(voter.id).fillMaxWidth().padding(top = 20.dp),
                     )
                 } ?: Text(
                     text = stringResource(R.string.wyr_votes_progress, state.votes.size, state.players.size),
@@ -184,7 +189,7 @@ fun WouldYouRatherScreen(players: List<Player>, onQuit: (roundsPlayed: Int) -> U
                         style = MaterialTheme.typography.titleMedium,
                         color = BacchanaColors.InkSecondary,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+                        modifier = Modifier.stamp(state.roundNumber).fillMaxWidth().padding(top = 20.dp),
                     )
                 }
 
@@ -229,8 +234,9 @@ private fun WouldYouRatherDilemma(
     votes: Map<String, VoteSide>,
     currentVoterId: String?,
     onVote: (VoteSide) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         WouldYouRatherOptionCard(
             label = stringResource(R.string.wyr_option_a_label),
             text = optionA,
@@ -265,10 +271,13 @@ private fun WouldYouRatherOptionCard(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val background = when {
-        phase == WouldYouRatherPhase.REVEAL && minoritySide == side -> BacchanaColors.CardRed
-        else -> BacchanaColors.CardFace
-    }
+    val background by animateColorAsState(
+        targetValue = when {
+            phase == WouldYouRatherPhase.REVEAL && minoritySide == side -> BacchanaColors.CardRed
+            else -> BacchanaColors.CardFace
+        },
+        label = "option",
+    )
     val textColor = if (phase == WouldYouRatherPhase.REVEAL && minoritySide == side) {
         BacchanaColors.CardFace
     } else {
@@ -278,9 +287,9 @@ private fun WouldYouRatherOptionCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (phase == WouldYouRatherPhase.VOTING && enabled) Modifier.pressable(onClick = onClick) else Modifier)
             .background(background, RoundedCornerShape(24.dp))
             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(24.dp))
-            .then(if (phase == WouldYouRatherPhase.VOTING && enabled) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(20.dp),
     ) {
         Row(
@@ -383,6 +392,7 @@ private fun WouldYouRatherRecap(state: WouldYouRatherSessionState, onReplay: () 
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .entrance(player.id, ranked.indexOf(player))
                             .background(BacchanaColors.Surface, RoundedCornerShape(16.dp))
                             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(16.dp))
                             .padding(horizontal = 16.dp, vertical = 14.dp),

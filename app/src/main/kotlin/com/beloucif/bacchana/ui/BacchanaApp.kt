@@ -1,6 +1,14 @@
 package com.beloucif.bacchana.ui
 
 import android.app.Activity
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -47,6 +55,8 @@ import com.beloucif.bacchana.ui.screens.WouldYouRatherScreen
 import com.beloucif.bacchana.ui.theme.ThemePreference
 import kotlinx.coroutines.launch
 
+private const val NAV_MS = 240
+
 /** Root composable: owns the NavHost and the shared player session. */
 @Composable
 fun BacchanaApp(
@@ -72,7 +82,16 @@ fun BacchanaApp(
     val scope = rememberCoroutineScope()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        NavHost(navController = navController, startDestination = BacchanaRoutes.WELCOME) {
+        // Going deeper slides in from the right, going back slides from the left. The library
+        // default is a 700 ms cross-fade that says nothing about the direction.
+        NavHost(
+            navController = navController,
+            startDestination = BacchanaRoutes.WELCOME,
+            enterTransition = { slideInHorizontally(tween(NAV_MS)) { it / 6 } + fadeIn(tween(NAV_MS)) },
+            exitTransition = { slideOutHorizontally(tween(NAV_MS)) { -it / 6 } + fadeOut(tween(NAV_MS / 2)) },
+            popEnterTransition = { slideInHorizontally(tween(NAV_MS)) { -it / 6 } + fadeIn(tween(NAV_MS)) },
+            popExitTransition = { slideOutHorizontally(tween(NAV_MS)) { it / 6 } + fadeOut(tween(NAV_MS / 2)) },
+        ) {
         composable(BacchanaRoutes.WELCOME) {
             LaunchedEffect(Unit) { analyticsTracker.trackScreen("welcome") }
             WelcomeScreen(
@@ -266,7 +285,14 @@ fun BacchanaApp(
         }
         }
 
-        if (!hasDecidedConsent) {
+        AnimatedVisibility(
+            visible = !hasDecidedConsent,
+            enter = slideInVertically { it } + fadeIn(),
+            exit = slideOutVertically { it } + fadeOut(),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp),
+        ) {
             ConsentBanner(
                 onAccept = {
                     scope.launch {
@@ -280,9 +306,6 @@ fun BacchanaApp(
                         analyticsTracker.setConsent(false)
                     }
                 },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp),
             )
         }
     }

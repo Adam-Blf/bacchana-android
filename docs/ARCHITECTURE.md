@@ -22,7 +22,7 @@ flowchart TD
     Sync --> PremiumCatalog
 
     subgraph core[":core - Kotlin JVM pur, zero dependance Android, teste"]
-        Deck["Deck / Card / Player / Contest - Le Coupe-Gorge"]
+        Deck["Deck / Card / Player / Contest - Borderland"]
         Engine["BorderlandEngine - reducer pur"]
         Prompt["PromptSession - tirage sans repetition, regles, interpolate"]
         Tribunal["TribunalSession + TribunalContent - 40 accusations natives"]
@@ -158,7 +158,7 @@ Deux sources coexistent :
    prompts classiques (Le Taulier, Action ou Verite, Je n'ai jamais, etc.)
    consomment ce contenu.
 2. **Contenu embarque natif.** Les modes a moteur propre (Le Pilori, La Criee,
-   Quitte ou Trinque, Le Tableau d'Honneur, Tu preferes, La Roue du Destin)
+   Quitte ou Double, Le Tableau d'Honneur, Tu preferes, La Roue du Destin)
    portent leur contenu directement dans `:core` (`TribunalContent`,
    `AuctionContent`, `QuizContent`, `RankingContent`, `WouldYouRatherContent`,
    `RouletteContent`), hors JSON.

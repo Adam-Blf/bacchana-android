@@ -45,6 +45,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
 
+      - name: Lexicon guard (Apple 1.4.3, Google Play)
+        run: |
+          if grep -rniwE "alcool|trinqu[a-z]*|bieres?|bières?|vodka|whisky|rhum|tequila|cocktails?|ap[eé]ros?|ivres?|gorg[eé]es?|coupe-gorge" \
+            app/src/main/res/values app/src/main/assets app/src/main/kotlin core/src/main/kotlin; then
+            echo "Terme interdit dans un texte de l'application" && exit 1
+          fi
+          test "$(cat VERSION)" = "$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)" \
+            || { echo "VERSION et versionName divergent" && exit 1; }
+
       - name: Run core unit tests (pure JVM, no Android SDK needed)
         run: ./gradlew :core:test --console=plain
 

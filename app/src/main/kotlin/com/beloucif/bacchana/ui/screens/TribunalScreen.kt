@@ -52,6 +52,9 @@ import com.beloucif.bacchana.core.TribunalEngine
 import com.beloucif.bacchana.core.TribunalPhase
 import com.beloucif.bacchana.core.TribunalState
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.RollingNumber
+import com.beloucif.bacchana.ui.motion.entrance
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 
 /**
@@ -307,6 +310,7 @@ private fun TribunalHandoff(writerName: String, progress: Int, total: Int) {
     // See BacchanaColors.TileInk KDoc.
     Box(
         modifier = Modifier
+            .entrance(writerName)
             .fillMaxWidth()
             .background(BacchanaColors.NeonSoft, RoundedCornerShape(24.dp))
             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(24.dp))
@@ -378,7 +382,7 @@ private fun TribunalCharge(
     onVoteInnocent: () -> Unit,
 ) {
     Column {
-        Box(modifier = Modifier.fillMaxWidth()) {
+        Box(modifier = Modifier.entrance(chargeText).fillMaxWidth()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -452,7 +456,7 @@ private fun TribunalCharge(
                     color = if (it) BacchanaColors.Neon else BacchanaColors.Success,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+                    modifier = Modifier.stamp(it).fillMaxWidth().padding(top = 20.dp),
                 )
             }
         }
@@ -558,6 +562,7 @@ private fun TribunalRecap(state: TribunalState, onReplay: () -> Unit, onBackToHu
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .entrance(player.id, ranked.indexOf(player))
                             .background(BacchanaColors.Surface, RoundedCornerShape(16.dp))
                             .border(2.dp, BacchanaColors.Ink, RoundedCornerShape(16.dp))
                             .padding(horizontal = 16.dp, vertical = 14.dp),

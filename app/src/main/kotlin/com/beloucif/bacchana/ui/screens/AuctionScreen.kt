@@ -47,6 +47,9 @@ import com.beloucif.bacchana.R
 import com.beloucif.bacchana.core.AUCTION_THEMES
 import com.beloucif.bacchana.core.AuctionTheme
 import com.beloucif.bacchana.ui.icons.ReiconIcons
+import com.beloucif.bacchana.ui.motion.RollingNumber
+import com.beloucif.bacchana.ui.motion.entrance
+import com.beloucif.bacchana.ui.motion.stamp
 import com.beloucif.bacchana.ui.theme.BacchanaColors
 import kotlinx.coroutines.delay
 
@@ -167,7 +170,7 @@ fun AuctionScreen(onQuit: (roundsPlayed: Int) -> Unit) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AuctionThemeCard(theme)
+            Box(modifier = Modifier.entrance(theme)) { AuctionThemeCard(theme) }
 
             when (phase) {
                 AuctionPhase.BIDDING -> AuctionBidding(bid = bid, onDecrease = { bid = (bid - 1).coerceAtLeast(0) }, onIncrease = { bid += 1 })
@@ -268,14 +271,16 @@ private fun AuctionBidding(bid: Int, onDecrease: () -> Unit, onIncrease: () -> U
                 background = BacchanaColors.Surface,
                 onClick = onDecrease,
             )
-            Text(
-                text = bid.toString(),
-                style = MaterialTheme.typography.displayMedium,
-                color = BacchanaColors.Ink,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.width(96.dp),
-                textAlign = TextAlign.Center,
-            )
+            RollingNumber(bid) { amount ->
+                Text(
+                    text = amount.toString(),
+                    style = MaterialTheme.typography.displayMedium,
+                    color = BacchanaColors.Ink,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.width(96.dp),
+                    textAlign = TextAlign.Center,
+                )
+            }
             StepperIconButton(
                 icon = ReiconIcons.Add,
                 description = stringResource(R.string.auction_increase_bid),
@@ -309,14 +314,16 @@ private fun AuctionChallenge(secondsLeft: Int, cited: Int, bid: Int, onDecrease:
                 background = BacchanaColors.Surface,
                 onClick = onDecrease,
             )
-            Text(
-                text = stringResource(R.string.auction_cited_ratio, cited, bid),
-                style = MaterialTheme.typography.displayMedium,
-                color = BacchanaColors.Ink,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.width(120.dp),
-                textAlign = TextAlign.Center,
-            )
+            RollingNumber(cited) { count ->
+                Text(
+                    text = stringResource(R.string.auction_cited_ratio, count, bid),
+                    style = MaterialTheme.typography.displayMedium,
+                    color = BacchanaColors.Ink,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.width(120.dp),
+                    textAlign = TextAlign.Center,
+                )
+            }
             StepperIconButton(
                 icon = ReiconIcons.Add,
                 description = stringResource(R.string.auction_increase_cited),
@@ -336,6 +343,7 @@ private fun AuctionResult(success: Boolean, bid: Int, cited: Int) {
     val textColor = if (success) BacchanaColors.OnStatus else BacchanaColors.CardFace
     Column(
         modifier = Modifier
+            .stamp(success)
             .fillMaxWidth()
             .padding(top = 24.dp)
             .background(if (success) BacchanaColors.Success else BacchanaColors.CardRed, RoundedCornerShape(24.dp))
