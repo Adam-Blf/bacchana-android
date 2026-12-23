@@ -39,7 +39,7 @@ jobs:
       # `validate-wrappers` compare l'empreinte du jar a la liste des versions
       # publiees par Gradle. Ajoute le 2026-08-31, le jour ou ce jar a change.
       - name: Valider le wrapper Gradle
-        uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
@@ -81,7 +81,7 @@ jobs:
       # `validate-wrappers` compare l'empreinte du jar a la liste des versions
       # publiees par Gradle. Ajoute le 2026-08-31, le jour ou ce jar a change.
       - name: Valider le wrapper Gradle
-        uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
